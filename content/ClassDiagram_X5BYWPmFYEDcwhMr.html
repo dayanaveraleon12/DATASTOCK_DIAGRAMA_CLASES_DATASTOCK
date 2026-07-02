@@ -1,0 +1,510 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Class Diagram - co.com.mycompany.servicio</title>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initGridDiagram();">
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		inversecodeejercicio1	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+<a href="Package_2s2V_3mGAqAoiAXu.html" class="PageParentTitle">co : Package</a><span class="PageParentTitle">&nbsp;.&nbsp;</span><a href="Package_fzaoYPmFYEDe1A6C.html" class="PageParentTitle">com : Package</a><span class="PageParentTitle">&nbsp;.&nbsp;</span><a href="Package_KLaoYPmFYEDe1A6D.html" class="PageParentTitle">mycompany : Package</a><span class="PageParentTitle">&nbsp;.&nbsp;</span><a href="Package_ZHWFaPmGAqAoiBN_.html" class="PageParentTitle">servicio : Package</a>	</p>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Class Diagram - co.com.mycompany.servicio		</span>
+<a onclick="javascript: showVpLink('inversecodeejercicio1.vpp://diagram/X5BYWPmFYEDcwhMr', 'co.com.mycompany.servicio\ninversecodeejercicio1.vpp://diagram/X5BYWPmFYEDcwhMr', 'co.com.mycompany.servicio', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),hideLinkPopup(),hideReferencedBys();">
+			<tr>
+				<td>
+<span class="TableContent">Jump to:</span>					<select id="SelectShape" class="TableContent" onChange="scrollWin('diagram', this.value);hideLinkPopup();showSpotLight('diagram', this.value)">
+<option value="">Please select a model element</option>
+<option value="shape|18.0|173.0|120.0|40.0|Class_tHWFaPmGAqAoiBOG.html|Class_tHWFaPmGAqAoiBOG.html|ywhYWPmFYEDcwhMt" id="optionywhYWPmFYEDcwhMt">AutorizacionServicio : Class</option>
+<option value="shape|2.0|2.0|152.0|83.0|Class_HHWFaPmGAqAoiBOK.html|Class_HHWFaPmGAqAoiBOK.html|6whYWPmFYEDcwhMv" id="option6whYWPmFYEDcwhMv">CategoriaServicio : Class</option>
+<option value="shape|2258.0|23.0|139.0|40.0|Class_onWFaPmGAqAoiBOU.html|Class_onWFaPmGAqAoiBOU.html|GwhYWPmFYEDcwhMx" id="optionGwhYWPmFYEDcwhMx">CodigoServicio : Class</option>
+<option value="shape|2258.0|859.0|139.0|68.0|Class_CnWFaPmGAqAoiBOY.html|Class_CnWFaPmGAqAoiBOY.html|2whYWPmFYEDcwhMz" id="option2whYWPmFYEDcwhMz">CuentaServicio : Class</option>
+<option value="shape|237.0|873.0|182.0|40.0|Class_GnWFaPmGAqAoiBOg.html|Class_GnWFaPmGAqAoiBOg.html|OwhYWPmFYEDcwhM1" id="optionOwhYWPmFYEDcwhM1">EstadoProductoServicio : Class</option>
+<option value="shape|237.0|109.0|182.0|68.0|Class_unWFaPmGAqAoiBOk.html|Class_unWFaPmGAqAoiBOk.html|ewhYWPmFYEDcwhM3" id="optionewhYWPmFYEDcwhM3">EvidenciaSalidaServicio : Class</option>
+<option value="shape|1994.0|123.0|168.0|40.0|Class_tnWFaPmGAqAoiBOs.html|Class_tnWFaPmGAqAoiBOs.html|.whYWPmFYEDcwhM5" id="option.whYWPmFYEDcwhM5">HistorialErrorServicio : Class</option>
+<option value="shape|2013.0|759.0|130.0|68.0|Class_LnWFaPmGAqAoiBOw.html|Class_LnWFaPmGAqAoiBOw.html|hwhYWPmFYEDcwhM7" id="optionhwhYWPmFYEDcwhM7">LoteServicio : Class</option>
+<option value="shape|511.0|751.0|134.0|83.0|Class_vnWFaPmGAqAoiBO4.html|Class_vnWFaPmGAqAoiBO4.html|RwhYWPmFYEDcwhM9" id="optionRwhYWPmFYEDcwhM9">MarcaServicio : Class</option>
+<option value="shape|494.0|223.0|167.0|40.0|Class_KXWFaPmGAqAoiBPC.html|Class_KXWFaPmGAqAoiBPC.html|xwhYWPmFYEDcwhM_" id="optionxwhYWPmFYEDcwhM_">MotivoSalidaServicio : Class</option>
+<option value="shape|1744.0|201.0|168.0|83.0|Class_mXWFaPmGAqAoiBPG.html|Class_mXWFaPmGAqAoiBPG.html|pwhYWPmFYEDcwhNB" id="optionpwhYWPmFYEDcwhNB">PresentacionServicio : Class</option>
+<option value="shape|1754.0|659.0|148.0|68.0|Class_RXWFaPmGAqAoiBPQ.html|Class_RXWFaPmGAqAoiBPQ.html|5whYWPmFYEDcwhND" id="option5whYWPmFYEDcwhND">ProductoServicio : Class</option>
+<option value="shape|753.0|651.0|150.0|83.0|Class_FXWFaPmGAqAoiBPY.html|Class_FXWFaPmGAqAoiBPY.html|lwhYWPmFYEDcwhNF" id="optionlwhYWPmFYEDcwhNF">RemisionServicio : Class</option>
+<option value="shape|761.0|309.0|134.0|68.0|Class_9XWFaPmGAqAoiBPi.html|Class_9XWFaPmGAqAoiBPi.html|VwhYWPmFYEDcwhNH" id="optionVwhYWPmFYEDcwhNH">SalidaServicio : Class</option>
+<option value="shape|1530.0|309.0|95.0|68.0|Class_bXWFaPmGAqAoiBPq.html|Class_bXWFaPmGAqAoiBPq.html|1whYWPmFYEDcwhNJ" id="option1whYWPmFYEDcwhNJ">SitioServicio : Class</option>
+<option value="shape|1487.0|551.0|182.0|83.0|Class_PXWFaPmGAqAoiBPy.html|Class_PXWFaPmGAqAoiBPy.html|NwhYWPmFYEDcwhNL" id="optionNwhYWPmFYEDcwhNL">TipoDocumentoServicio : Class</option>
+<option value="shape|1011.0|573.0|234.0|40.0|Class_k3WFaPmGAqAoiBP8.html|Class_k3WFaPmGAqAoiBP8.html|9whYWPmFYEDcwhNN" id="option9whYWPmFYEDcwhNN">TrasladoProductoSitioLoteServicio : Class</option>
+<option value="shape|1054.0|409.0|147.0|68.0|Class_s3WFaPmGAqAoiBQA.html|Class_s3WFaPmGAqAoiBQA.html|jwhYWPmFYEDcwhNP" id="optionjwhYWPmFYEDcwhNP">TrasladoServicio : Class</option>
+<option value="shape|1290.0|409.0|175.0|68.0|Class_PWBYWPmFYEDcwhMN.html|Class_PWBYWPmFYEDcwhMN.html|TwhYWPmFYEDcwhNR" id="optionTwhYWPmFYEDcwhNR">UsuarioServicio : Class</option>
+</select>				</td>
+			</tr>
+		</table>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram" src="../images/cocommycompanyservicio.png" usemap="#diagram_map" class="Image" width="2401" height="931"/>
+					<map name="diagram_map">
+<area imageId="diagram" coords="18, 173, 138, 213" coords2="18, 173, 138, 213" shape="rect" alt="AutorizacionServicio:Class" id="areadiagram_map_ywhYWPmFYEDcwhMt_default" href="Class_tHWFaPmGAqAoiBOG.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2, 2, 154, 85" coords2="2, 2, 154, 85" shape="rect" alt="CategoriaServicio:Class" id="areadiagram_map_6whYWPmFYEDcwhMv_default" href="Class_HHWFaPmGAqAoiBOK.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2258, 23, 2397, 63" coords2="2258, 23, 2397, 63" shape="rect" alt="CodigoServicio:Class" id="areadiagram_map_GwhYWPmFYEDcwhMx_default" href="Class_onWFaPmGAqAoiBOU.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2258, 859, 2397, 927" coords2="2258, 859, 2397, 927" shape="rect" alt="CuentaServicio:Class" id="areadiagram_map_2whYWPmFYEDcwhMz_default" href="Class_CnWFaPmGAqAoiBOY.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="237, 873, 419, 913" coords2="237, 873, 419, 913" shape="rect" alt="EstadoProductoServicio:Class" id="areadiagram_map_OwhYWPmFYEDcwhM1_default" href="Class_GnWFaPmGAqAoiBOg.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="237, 109, 419, 177" coords2="237, 109, 419, 177" shape="rect" alt="EvidenciaSalidaServicio:Class" id="areadiagram_map_ewhYWPmFYEDcwhM3_default" href="Class_unWFaPmGAqAoiBOk.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1994, 123, 2162, 163" coords2="1994, 123, 2162, 163" shape="rect" alt="HistorialErrorServicio:Class" id="areadiagram_map_.whYWPmFYEDcwhM5_default" href="Class_tnWFaPmGAqAoiBOs.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2013, 759, 2143, 827" coords2="2013, 759, 2143, 827" shape="rect" alt="LoteServicio:Class" id="areadiagram_map_hwhYWPmFYEDcwhM7_default" href="Class_LnWFaPmGAqAoiBOw.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="511, 751, 645, 834" coords2="511, 751, 645, 834" shape="rect" alt="MarcaServicio:Class" id="areadiagram_map_RwhYWPmFYEDcwhM9_default" href="Class_vnWFaPmGAqAoiBO4.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="494, 223, 661, 263" coords2="494, 223, 661, 263" shape="rect" alt="MotivoSalidaServicio:Class" id="areadiagram_map_xwhYWPmFYEDcwhM__default" href="Class_KXWFaPmGAqAoiBPC.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1744, 201, 1912, 284" coords2="1744, 201, 1912, 284" shape="rect" alt="PresentacionServicio:Class" id="areadiagram_map_pwhYWPmFYEDcwhNB_default" href="Class_mXWFaPmGAqAoiBPG.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1754, 659, 1902, 727" coords2="1754, 659, 1902, 727" shape="rect" alt="ProductoServicio:Class" id="areadiagram_map_5whYWPmFYEDcwhND_default" href="Class_RXWFaPmGAqAoiBPQ.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="753, 651, 903, 734" coords2="753, 651, 903, 734" shape="rect" alt="RemisionServicio:Class" id="areadiagram_map_lwhYWPmFYEDcwhNF_default" href="Class_FXWFaPmGAqAoiBPY.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="761, 309, 895, 377" coords2="761, 309, 895, 377" shape="rect" alt="SalidaServicio:Class" id="areadiagram_map_VwhYWPmFYEDcwhNH_default" href="Class_9XWFaPmGAqAoiBPi.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1530, 309, 1625, 377" coords2="1530, 309, 1625, 377" shape="rect" alt="SitioServicio:Class" id="areadiagram_map_1whYWPmFYEDcwhNJ_default" href="Class_bXWFaPmGAqAoiBPq.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1487, 551, 1669, 634" coords2="1487, 551, 1669, 634" shape="rect" alt="TipoDocumentoServicio:Class" id="areadiagram_map_NwhYWPmFYEDcwhNL_default" href="Class_PXWFaPmGAqAoiBPy.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1011, 573, 1245, 613" coords2="1011, 573, 1245, 613" shape="rect" alt="TrasladoProductoSitioLoteServicio:Class" id="areadiagram_map_9whYWPmFYEDcwhNN_default" href="Class_k3WFaPmGAqAoiBP8.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1054, 409, 1201, 477" coords2="1054, 409, 1201, 477" shape="rect" alt="TrasladoServicio:Class" id="areadiagram_map_jwhYWPmFYEDcwhNP_default" href="Class_s3WFaPmGAqAoiBQA.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1290, 409, 1465, 477" coords2="1290, 409, 1465, 477" shape="rect" alt="UsuarioServicio:Class" id="areadiagram_map_TwhYWPmFYEDcwhNR_default" href="Class_PWBYWPmFYEDcwhMN.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+		<p>
+		</p>
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Model Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Name</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_tHWFaPmGAqAoiBOG.html" class="ItemLink">AutorizacionServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_HHWFaPmGAqAoiBOK.html" class="ItemLink">CategoriaServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_onWFaPmGAqAoiBOU.html" class="ItemLink">CodigoServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_CnWFaPmGAqAoiBOY.html" class="ItemLink">CuentaServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_GnWFaPmGAqAoiBOg.html" class="ItemLink">EstadoProductoServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_unWFaPmGAqAoiBOk.html" class="ItemLink">EvidenciaSalidaServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_tnWFaPmGAqAoiBOs.html" class="ItemLink">HistorialErrorServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_LnWFaPmGAqAoiBOw.html" class="ItemLink">LoteServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_vnWFaPmGAqAoiBO4.html" class="ItemLink">MarcaServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_KXWFaPmGAqAoiBPC.html" class="ItemLink">MotivoSalidaServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_mXWFaPmGAqAoiBPG.html" class="ItemLink">PresentacionServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_RXWFaPmGAqAoiBPQ.html" class="ItemLink">ProductoServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_FXWFaPmGAqAoiBPY.html" class="ItemLink">RemisionServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_9XWFaPmGAqAoiBPi.html" class="ItemLink">SalidaServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_bXWFaPmGAqAoiBPq.html" class="ItemLink">SitioServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_PXWFaPmGAqAoiBPy.html" class="ItemLink">TipoDocumentoServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_k3WFaPmGAqAoiBP8.html" class="ItemLink">TrasladoProductoSitioLoteServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_s3WFaPmGAqAoiBQA.html" class="ItemLink">TrasladoServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_PWBYWPmFYEDcwhMN.html" class="ItemLink">UsuarioServicio : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		inversecodeejercicio1	</div>
+</body>
+</html>
